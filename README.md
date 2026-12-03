@@ -7,8 +7,8 @@ Raíces, Tronco, Hojas, Parásitos, Águila (liderazgo), Savia (carga y bienesta
 
 | Página | Para quién | Enlace |
 | --- | --- | --- |
-| Encuesta | Empleados de la empresa cliente | `https://nathaliavelasco.github.io/diagnosticos/?e=CODIGO&m=base` |
-| Resultados | Simoné y el cliente (con clave) | `https://nathaliavelasco.github.io/diagnosticos/resultados.html` |
+| Encuesta | Empleados de la empresa cliente | `https://nathaliavelasco.github.io/DIAGNOSTICOS/?e=CODIGO&m=base` |
+| Resultados | Simoné y el cliente (con clave) | `https://nathaliavelasco.github.io/DIAGNOSTICOS/resultados.html` |
 
 - `e` = código de la empresa. `m` = medición: `base` (inicial), `6m` o `13m` (seguimientos).
 - Sin datos personales: solo rol, proceso, rango de nacimiento (generación) y rango de antigüedad.
