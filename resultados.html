@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Árbol · Resultados</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE trabajo: tablero sobrio de lectura rápida para la consultora y el cliente
+   IDEA la radiografía del árbol: tres índices de salud y el retrato de la cultura
+   PICTURE barras de índice con las tres zonas (fortaleza, atención, prioridad) y comparación por grupos
+   COLOUR blanco, verde bosque, oro; rojo y ámbar solo para zonas de riesgo
+   TYPE Young Serif títulos + Nunito Sans
+   LAYOUT banda con hallazgo y cifras; filtros; bloques a dos columnas que se apilan en celular */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1712);--ink:light-dark(#15241c,#e6efe8);--mute:light-dark(#5a6b61,#9fb2a6);--verde:light-dark(#1d5638,#4aa874);--band:light-dark(#1d5638,#10271b);--soft:light-dark(#eef5f0,#15261d);--line:light-dark(#d9e4dc,#29392f);--oro:#e2a62b;--ok:#2e8b57;--mid:#e2a62b;--bad:#cf3f3f;--card:light-dark(#fff,#12201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+.top{background:var(--band);color:#f1f7f3;padding:22px 0 26px}
+.top .brand{font-size:14px;font-weight:800;opacity:.85}
+.top h1{font-size:clamp(28px,4vw,44px);margin:10px 0 6px;max-width:30ch}
+.top p{margin:0;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.kpi{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-family:"Young Serif",Georgia,serif;font-weight:400;white-space:nowrap}
+.kpi span{font-size:14px;opacity:.9}
+.kpi i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:18px 0;border-bottom:1px solid var(--line)}
+.filters label{font-size:13px;font-weight:800;color:var(--mute);display:grid;gap:4px}
+select,input{padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:16px;min-height:44px}
+.btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:800;background:var(--verde);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;padding:28px 0}
+.grid .full{grid-column:1/-1}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.blk h2{font-size:24px;margin-bottom:4px}
+.blk .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 10px;align-items:center;margin:9px 0}
+.row .lab{font-size:15px;grid-column:1/-1}
+.bar{height:14px;background:var(--soft);border-radius:7px;position:relative;overflow:hidden}
+.bar>i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--verde)}
+.row .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zones{position:relative;height:10px;display:grid;grid-template-columns:60fr 15fr 25fr;border-radius:5px;overflow:hidden;margin:4px 0 2px}
+.idx{padding:12px 0;border-top:1px solid var(--line)}
+.idx:first-of-type{border-top:0}
+.idx .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.idx .h b{font-size:18px}
+.idx .h span{font-family:"Young Serif",Georgia,serif;font-size:28px;white-space:nowrap}
+.track{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 22%,transparent) 0 60%,color-mix(in srgb,var(--mid) 26%,transparent) 60% 75%,color-mix(in srgb,var(--ok) 22%,transparent) 75% 100%);margin-top:6px}
+.track i{position:absolute;top:3px;bottom:3px;left:3px;border-radius:8px}
+.scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:3px}
+.tag{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mute)}
+td.c{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{width:16px;height:16px;border-radius:50%;flex:none}
+.quote{border-left:3px solid var(--oro);padding:6px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
+.empty{background:var(--soft);border-radius:14px;padding:18px;color:var(--mute)}
+.login{max-width:440px;margin:40px auto;display:grid;gap:14px}
+.login label{display:grid;gap:6px;font-weight:800;font-size:15px}
+[hidden]{display:none!important}
+.msg{color:var(--bad);font-weight:700}
+.sel3{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Simoné · El Árbol · Tablero de resultados</div>
+  <h1 id="titulo">Resultados del diagnóstico</h1>
+  <p id="sub">Ingresa el código y la clave de la empresa para ver su radiografía.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<div class="wrap">
+  <form class="login" id="login">
+    <label>Código de la empresa<input id="lc" autocomplete="off" style="text-transform:uppercase"></label>
+    <label>Clave de resultados<input id="lk" type="password" autocomplete="current-password"></label>
+    <button class="btn" type="submit">Ver resultados</button>
+    <p class="msg" id="lmsg" hidden></p>
+  </form>
+  <div id="dash" hidden>
+    <div class="filters" id="filtros"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<script src="instrumento.js"></script>
+<script src="config.js"></script>
+<script>
+{
+  const A = window.ARBOL, S = A.secciones, MIN = window.ARBOL_CFG.minimoGrupo;
+  const P = {}; S.forEach(s => s.preguntas.forEach(q => P[q.id] = q));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const IDX = S.filter(s => s.indice).map(s => ({ id: s.id, nombre: s.indice, items: s.preguntas.find(q => q.tipo === 'likert').items }));
+  const F = [['med','Medición',['base','6m','13m'],['Inicial','6 meses','13 meses']],['rol','Rol',P.rol.ops],['proceso','Proceso',P.proceso.ops],['gen','Generación',P.gen.ops,P.gen.etiquetas],['antig','Antigüedad',P.antig.ops]];
+  let ALL = [], EMP = '', f = { med: 'base' };
+
+  const fav = (rows, items) => { let a = 0, t = 0; rows.forEach(r => items.forEach(it => { const v = r[it.id]; if (v) { t++; if (v >= 4) a++; } })); return t ? Math.round(100 * a / t) : null; };
+  const zona = p => p == null ? ['Sin datos','var(--mute)'] : p >= 75 ? ['Fortaleza','var(--ok)'] : p >= 60 ? ['Atención','var(--mid)'] : ['Prioridad','var(--bad)'];
+  const nps = rows => { const v = rows.map(r => r.q34).filter(x => x !== undefined); if (!v.length) return null; return Math.round(100 * (v.filter(x => x >= 9).length - v.filter(x => x <= 6).length) / v.length); };
+  const agot = rows => { const v = rows.map(r => r.q25).filter(Boolean); return v.length ? Math.round(100 * v.filter(x => x === 'Con frecuencia' || x === 'Siempre').length / v.length) : null; };
+  const pct = (n, d) => d ? Math.round(100 * n / d) : 0;
+  const filtrar = () => ALL.filter(r => F.every(([k]) => !f[k] || (k === 'med' ? r._med === f.med : r[k] === f[k])));
+
+  function filtros() {
+    document.getElementById('filtros').innerHTML = F.map(([k, l, ops, et]) => `<label>${l}<select data-f="${k}">${k === 'med' ? '' : '<option value="">Todos</option>'}${ops.map((o, i) => `<option value="${esc(o)}" ${f[k] === o ? 'selected' : ''}>${esc(et ? (k === 'gen' ? et[i] : et[i]) : o)}</option>`).join('')}</select></label>`).join('') +
+      `<button class="btn ghost" id="csv" type="button">Descargar CSV</button>`;
+  }
+
+  function barras(pairs, total, color) {
+    return pairs.map(([lab, n, col]) => `<div class="row"><div class="lab">${col ? `<span class="sw"><i style="background:${col}"></i>${esc(lab)}</span>` : esc(lab)}</div><div class="bar"><i style="width:${pct(n, total)}%;background:${color || col || 'var(--verde)'}"></i></div><div class="val">${pct(n, total)}%</div></div>`).join('');
+  }
+  function conteo(rows, q) {
+    const c = {}; q.ops.forEach(o => c[o] = 0);
+    rows.forEach(r => { const v = r[q.id]; (Array.isArray(v) ? v : v ? [v] : []).forEach(x => { if (x in c) c[x]++; }); });
+    return Object.entries(c).sort((a, b) => b[1] - a[1]);
+  }
+
+  function grupos(rows, key, ops, et) {
+    const filas = ops.map((o, i) => { const g = rows.filter(r => r[key] === o); return [et ? et[i] : o, g]; }).filter(([, g]) => g.length);
+    return `<div class="scroll"><table><thead><tr><th>${key === 'gen' ? 'Generación' : key === 'antig' ? 'Antigüedad' : key === 'rol' ? 'Rol' : 'Proceso'}</th><th>Resp.</th>${IDX.map(x => `<th>${x.nombre.replace('Índice ', '')}</th>`).join('')}<th>Recomienda</th><th>Agotamiento</th></tr></thead><tbody>` +
+      filas.map(([l, g]) => g.length < MIN ? `<tr><td>${esc(l)}</td><td>${g.length}</td><td colspan="${IDX.length + 2}" style="text-align:left;color:var(--mute);white-space:normal">Oculto: menos de ${MIN} respuestas</td></tr>` :
+        `<tr><td>${esc(l)}</td><td>${g.length}</td>${IDX.map(x => { const p = fav(g, x.items); return `<td class="c" style="color:${zona(p)[1]}">${p}%</td>`; }).join('')}<td>${nps(g)}</td><td>${agot(g)}%</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+
+  function render() {
+    const rows = filtrar(), n = rows.length, g = document.getElementById('grid'), k = document.getElementById('kpis');
+    if (n < MIN) {
+      k.innerHTML = `<div class="kpi"><b>${n}</b><span>respuestas con estos filtros</span></div>`;
+      document.getElementById('titulo').textContent = EMP;
+      document.getElementById('sub').textContent = 'Se necesitan al menos ' + MIN + ' respuestas para mostrar resultados y proteger el anonimato.';
+      g.innerHTML = `<div class="empty full">Con estos filtros hay ${n} ${n === 1 ? 'respuesta' : 'respuestas'}. Amplía los filtros o espera a que respondan más personas.</div>`;
+      return;
+    }
+    const ind = IDX.map(x => ({ ...x, p: fav(rows, x.items) }));
+    const peor = ind.slice().sort((a, b) => a.p - b.p)[0], mejor = ind.slice().sort((a, b) => b.p - a.p)[0];
+    const nm = x => x.nombre.replace('Índice ', '');
+    document.getElementById('titulo').textContent = peor.p >= 75 ? `${EMP}: los tres índices están en zona de fortaleza; el más alto es ${nm(mejor)} (${mejor.p}%)` : `${EMP}: ${nm(peor)} es la ${zona(peor.p)[0].toLowerCase()} (${peor.p}%) y ${nm(mejor)} el índice más alto (${mejor.p}%)`;
+    document.getElementById('sub').textContent = `${n} respuestas · ${F[0][3][F[0][2].indexOf(f.med)]}` + (F.slice(1).some(([x]) => f[x]) ? ' · filtrado' : ' · toda la empresa');
+    const np = nps(rows), ag = agot(rows);
+    k.innerHTML = `<div class="kpi"><b>${n}</b><span>respuestas</span></div>` + ind.map(x => `<div class="kpi"><b>${x.p}%</b><span><i style="background:${zona(x.p)[1]}"></i>${x.nombre}</span></div>`).join('') +
+      `<div class="kpi"><b>${np > 0 ? '+' : ''}${np}</b><span>Recomendación (−100 a +100)</span></div><div class="kpi"><b>${ag}%</b><span><i style="background:${ag > 30 ? 'var(--bad)' : 'var(--ok)'}"></i>agotamiento frecuente</span></div>`;
+
+    let h = `<section class="blk"><h2>Salud del árbol</h2><p class="lead">% de respuestas 4 o 5 (de acuerdo). Menos de 60%: prioridad · 60 a 74%: atención · 75% o más: fortaleza.</p>` +
+      ind.map(x => { const z = zona(x.p); return `<div class="idx"><div class="h"><b>${x.nombre} <span class="tag" style="background:color-mix(in srgb,${z[1]} 18%,transparent);font-family:inherit;font-size:13px">${z[0]}</span></b><span>${x.p}%</span></div><div class="track"><i style="width:calc(${x.p}% - 6px);background:${z[1]}"></i></div><div class="scale"><span>0</span><span>60</span><span>75</span><span>100</span></div></div>`; }).join('') + `</section>`;
+
+    const meds = ['base','6m','13m'].filter(m => ALL.some(r => r._med === m));
+    h += `<section class="blk"><h2>Evolución entre mediciones</h2><p class="lead">Mismos filtros de grupo, en cada medición disponible.</p><div class="scroll"><table><thead><tr><th>Medición</th><th>Resp.</th>${IDX.map(x => `<th>${x.nombre.replace('Índice ', '')}</th>`).join('')}<th>Recomienda</th></tr></thead><tbody>` +
+      meds.map(m => { const r = ALL.filter(x => x._med === m && F.slice(1).every(([kk]) => !f[kk] || x[kk] === f[kk])); const lab = F[0][3][F[0][2].indexOf(m)];
+        return r.length < MIN ? `<tr><td>${lab}</td><td>${r.length}</td><td colspan="${IDX.length + 1}" style="text-align:left;color:var(--mute)">Menos de ${MIN} respuestas</td></tr>` : `<tr><td>${lab}</td><td>${r.length}</td>${IDX.map(x => { const p = fav(r, x.items); return `<td class="c" style="color:${zona(p)[1]}">${p}%</td>`; }).join('')}<td>${nps(r)}</td></tr>`; }).join('') +
+      `</tbody></table></div>${meds.length < 2 ? '<p class="sel3">Cuando existan las mediciones de 6 y 13 meses aparecerán aquí.</p>' : ''}</section>`;
+
+    h += `<section class="blk full"><h2>Comparación por grupos</h2><p class="lead">Índices por grupo. Los grupos con menos de ${MIN} respuestas no se muestran.</p>` +
+      grupos(rows, 'rol', P.rol.ops) + '<br>' + grupos(rows, 'proceso', P.proceso.ops) + '<br>' + grupos(rows, 'gen', P.gen.ops, P.gen.etiquetas) + '<br>' + grupos(rows, 'antig', P.antig.ops) + `</section>`;
+
+    IDX.forEach(x => {
+      const it = x.items.map(i => [i.t, rows.filter(r => r[i.id] >= 4).length, null]).sort((a, b) => a[1] - b[1]);
+      h += `<section class="blk"><h2>${x.nombre.replace('Índice ', 'Detalle: ')}</h2><p class="lead">% de acuerdo por afirmación, de la más baja a la más alta.</p>` +
+        it.map(([t, c]) => { const p = pct(c, n); return `<div class="row"><div class="lab">${esc(t)}</div><div class="bar"><i style="width:${p}%;background:${zona(p)[1]}"></i></div><div class="val">${p}%</div></div>`; }).join('') + `</section>`;
+    });
+
+    const lid = conteo(rows, P.q17);
+    h += `<section class="blk"><h2>Cómo vuela el águila</h2><p class="lead">Imagen que mejor describe al líder directo (1 por persona).</p>${barras(lid.map(([o, c]) => [o, c, null]), n).replace(/<i style="width:([^;]+);background:var\(--verde\)">/g, '<i style="width:$1;background:var(--verde)">')}</section>`;
+    const fr = conteo(rows, P.q25);
+    h += `<section class="blk"><h2>Frecuencia de agotamiento</h2><p class="lead">En el último mes. Más de 30% entre "Con frecuencia" y "Siempre" es una alerta de sobrecarga.</p>${barras(P.q25.ops.map(o => [o, fr.find(x => x[0] === o)[1], null]), n)}</section>`;
+
+    const an = conteo(rows, P.q26), co = conteo(rows, P.q27);
+    h += `<section class="blk"><h2>Los habitantes: autopercepción</h2><p class="lead">Qué animal del árbol siente ser cada persona.</p>${barras(an.filter(x => x[1]).map(([o, c]) => [o + ' · ' + P.q26.desc[P.q26.ops.indexOf(o)], c, null]), n, 'var(--oro)')}</section>`;
+    h += `<section class="blk"><h2>Los colores del equipo</h2><p class="lead">Color con el que cada persona se identifica hoy en su trabajo.</p>${barras(co.filter(x => x[1]).map(([o, c]) => [o + ' · ' + P.q27.desc[P.q27.ops.indexOf(o)], c, P.q27.hex[P.q27.ops.indexOf(o)]]), n)}</section>`;
+
+    ['q2','q3','q1','q4','q5','q6','q7','q8','q9'].forEach(id => {
+      const q = P[id], c = conteo(rows, q).filter(x => x[1]).slice(0, 6);
+      const tit = q.t.split('.')[0];
+      h += `<section class="blk"><h2>${esc(tit)}</h2><p class="lead">% de personas que eligieron cada opción (6 más elegidas).</p>${barras(c.map(([o, k]) => [o, k, null]), n, q.negativas ? null : 'var(--verde)').replace(/background:var\(--verde\)/g, 'background:var(--verde)')}</section>`;
+    });
+
+    const op = rows.map(r => (r.q35 || '').trim()).filter(t => t.length > 3).sort(() => Math.random() - .5);
+    h += `<section class="blk full"><h2>Lo que cambiarían (${op.length} comentarios)</h2><p class="lead">Respuestas abiertas en orden aleatorio. Para el informe al cliente, agrúpalas por temas y no cites textos que puedan identificar a alguien.</p>${op.length ? op.map(t => `<div class="quote">${esc(t)}</div>`).join('') : '<div class="empty">Sin comentarios abiertos con estos filtros.</div>'}</section>`;
+    g.innerHTML = h;
+  }
+
+  function csv() {
+    const cols = ['medicion', ...S.flatMap(s => s.preguntas.flatMap(q => q.tipo === 'likert' ? q.items.map(i => i.id) : [q.id]))];
+    const cell = v => '"' + String(Array.isArray(v) ? v.join(' | ') : v ?? '').replace(/"/g, '""') + '"';
+    const txt = [cols.join(','), ...filtrar().map(r => [r._med, ...cols.slice(1).map(c => r[c])].map(cell).join(','))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/csv' })); a.download = 'el-arbol-' + EMP.replace(/\W+/g, '-') + '.csv'; a.click();
+  }
+
+  document.getElementById('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = document.getElementById('lmsg'); m.hidden = true;
+    try {
+      const d = await window.arbolRPC('arbol_resultados', { p_codigo: document.getElementById('lc').value.trim(), p_clave: document.getElementById('lk').value });
+      EMP = d.empresa; ALL = d.respuestas.map(x => Object.assign({ _med: x.medicion }, x.datos));
+      if (!ALL.some(r => r._med === 'base') && ALL.length) f.med = ALL[0]._med;
+      document.getElementById('login').hidden = true; document.getElementById('dash').hidden = false;
+      filtros(); render();
+    } catch (err) { m.hidden = false; m.textContent = /fetch/i.test(err.message) ? 'No hay conexión con la base de datos desde esta página. Ábrela desde el enlace de GitHub.' : err.message; }
+  });
+  document.getElementById('filtros').addEventListener('change', e => { const k = e.target.dataset.f; if (k) { f[k] = e.target.value; render(); } });
+  document.getElementById('filtros').addEventListener('click', e => { if (e.target.id === 'csv') csv(); });
+}
+</script>
+</body>
+</html>
